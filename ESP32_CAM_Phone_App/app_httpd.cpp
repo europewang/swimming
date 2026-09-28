@@ -46,6 +46,19 @@ static const char *_STREAM_PART = "Content-Type: image/jpeg\r\nContent-Length: %
 httpd_handle_t stream_httpd = NULL;
 httpd_handle_t camera_httpd = NULL;
 
+static int lastMotionFound = 0;
+static float lastMotionCenterX = 0.0f;
+static float lastMotionCenterY = 0.0f;
+static float lastMotionDx = 0.0f;
+static float lastMotionDy = 0.0f;
+static float lastMotionDxNorm = 0.0f;
+static float lastMotionDyNorm = 0.0f;
+static float lastMotionScale = 1.0f;
+static float lastMotionForward = 0.0f;
+static float lastMotionBoxWidth = 0.0f;
+static float lastMotionBoxHeight = 0.0f;
+static uint32_t lastMotionAtMs = 0;
+
 #if defined(LED_GPIO_NUM)
 void enable_led(bool en) {  // Turn LED On or Off
   int duty = en ? led_duty : 0;
@@ -220,8 +233,78 @@ static esp_err_t cmd_handler(httpd_req_t *req) {
   return httpd_resp_send(req, NULL, 0);
 }
 
-static esp_err_t status_handler(httpd_req_t *req) {
+static bool query_float_value(const char *buf, const char *key, float *out) {
+  char value[32];
+  if (httpd_query_key_value(buf, key, value, sizeof(value)) != ESP_OK) {
+    return false;
+  }
+  *out = atof(value);
+  return true;
+}
+
+static esp_err_t motion_handler(httpd_req_t *req) {
+  char *buf = NULL;
+  char foundValue[8];
+
+  if (parse_get(req, &buf) != ESP_OK) {
+    return ESP_FAIL;
+  }
+
+  if (httpd_query_key_value(buf, "found", foundValue, sizeof(foundValue)) != ESP_OK) {
+    free(buf);
+    httpd_resp_send_404(req);
+    return ESP_FAIL;
+  }
+
+  lastMotionFound = atoi(foundValue);
+  if (lastMotionFound) {
+    query_float_value(buf, "cx", &lastMotionCenterX);
+    query_float_value(buf, "cy", &lastMotionCenterY);
+    query_float_value(buf, "dx", &lastMotionDx);
+    query_float_value(buf, "dy", &lastMotionDy);
+    query_float_value(buf, "dxn", &lastMotionDxNorm);
+    query_float_value(buf, "dyn", &lastMotionDyNorm);
+    query_float_value(buf, "scale", &lastMotionScale);
+    query_float_value(buf, "forward", &lastMotionForward);
+    query_float_value(buf, "bw", &lastMotionBoxWidth);
+    query_float_value(buf, "bh", &lastMotionBoxHeight);
+  }
+  free(buf);
+
+  lastMotionAtMs = millis();
+  Serial.printf(
+    "[MOTION] found=%d cx=%.1f cy=%.1f dx=%.1f dy=%.1f dxn=%.4f dyn=%.4f scale=%.4f forward=%.4f box=%.1fx%.1f\n",
+    lastMotionFound,
+    lastMotionCenterX,
+    lastMotionCenterY,
+    lastMotionDx,
+    lastMotionDy,
+    lastMotionDxNorm,
+    lastMotionDyNorm,
+    lastMotionScale,
+    lastMotionForward,
+    lastMotionBoxWidth,
+    lastMotionBoxHeight
+  );
+
   static char json_response[256];
+  snprintf(
+    json_response,
+    sizeof(json_response),
+    "{\"ok\":true,\"found\":%d,\"dx\":%.4f,\"dy\":%.4f,\"scale\":%.4f,\"forward\":%.4f,\"age_ms\":0}",
+    lastMotionFound,
+    lastMotionDx,
+    lastMotionDy,
+    lastMotionScale,
+    lastMotionForward
+  );
+  httpd_resp_set_type(req, "application/json");
+  httpd_resp_set_hdr(req, "Access-Control-Allow-Origin", "*");
+  return httpd_resp_send(req, json_response, strlen(json_response));
+}
+
+static esp_err_t status_handler(httpd_req_t *req) {
+  static char json_response[512];
 
   sensor_t *s = esp_camera_sensor_get();
   char *p = json_response;
@@ -230,11 +313,18 @@ static esp_err_t status_handler(httpd_req_t *req) {
   p += snprintf(
     p,
     end - p,
-    "\"ok\":true,\"framesize\":%u,\"quality\":%u,\"hmirror\":%u,\"vflip\":%u,\"stream_port\":81",
+    "\"ok\":true,\"framesize\":%u,\"quality\":%u,\"hmirror\":%u,\"vflip\":%u,\"stream_port\":81,"
+    "\"motion\":{\"found\":%d,\"dx\":%.4f,\"dy\":%.4f,\"scale\":%.4f,\"forward\":%.4f,\"age_ms\":%lu}",
     s->status.framesize,
     s->status.quality,
     s->status.hmirror,
-    s->status.vflip
+    s->status.vflip,
+    lastMotionFound,
+    lastMotionDx,
+    lastMotionDy,
+    lastMotionScale,
+    lastMotionForward,
+    (unsigned long)(millis() - lastMotionAtMs)
   );
   *p++ = '}';
   *p++ = 0;
@@ -286,6 +376,19 @@ void startCameraServer() {
 #endif
   };
 
+  httpd_uri_t motion_uri = {
+    .uri = "/motion",
+    .method = HTTP_GET,
+    .handler = motion_handler,
+    .user_ctx = NULL
+#ifdef CONFIG_HTTPD_WS_SUPPORT
+    ,
+    .is_websocket = true,
+    .handle_ws_control_frames = false,
+    .supported_subprotocol = NULL
+#endif
+  };
+
   httpd_uri_t stream_uri = {
     .uri = "/stream",
     .method = HTTP_GET,
@@ -303,6 +406,7 @@ void startCameraServer() {
   if (httpd_start(&camera_httpd, &config) == ESP_OK) {
     httpd_register_uri_handler(camera_httpd, &cmd_uri);
     httpd_register_uri_handler(camera_httpd, &status_uri);
+    httpd_register_uri_handler(camera_httpd, &motion_uri);
     httpd_register_uri_handler(camera_httpd, &capture_uri);
   }
 

@@ -31,6 +31,12 @@ class Esp32WifiConnector(
         return ssidValue == ssid
     }
 
+    fun currentCameraNetwork(): Network? {
+        activeNetwork?.let { return it }
+        if (!isAlreadyConnected()) return null
+        return findLocalWifiNetwork()
+    }
+
     fun supportsConcurrentDeviceLink(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             wifiManager.isStaConcurrencyForLocalOnlyConnectionsSupported
@@ -41,7 +47,7 @@ class Esp32WifiConnector(
 
     fun connectIfNeeded() {
         if (isAlreadyConnected()) {
-            connectivityManager.activeNetwork?.let {
+            findLocalWifiNetwork()?.let {
                 activeNetwork = it
                 onConnected(it)
                 return
@@ -96,5 +102,16 @@ class Esp32WifiConnector(
         }
         currentCallback = callback
         connectivityManager.requestNetwork(request, callback)
+    }
+
+    private fun findLocalWifiNetwork(): Network? {
+        val wifiNetworks = connectivityManager.allNetworks.filter { network ->
+            val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return@filter false
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+        }
+        return wifiNetworks.firstOrNull { network ->
+            val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return@firstOrNull false
+            !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        } ?: wifiNetworks.firstOrNull()
     }
 }
