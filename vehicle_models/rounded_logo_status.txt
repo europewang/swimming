@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\myflie\ALL_CODE\swimming\round_logo_rims.py", line 34, in <module>
+    if rounded is None:raise Exception('Cannot safely round this contour')
+Exception: Cannot safely round this contour

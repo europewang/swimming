@@ -1,0 +1,1 @@
+READY one stacked group, angle15deg, centerY79, 1mm separator; sampled clearance=1.6974822471602855mm; eight tie slots; tray nut access retained; no battery/PCB interference. Trial only: no strap routing, full extraction path, printing strength or actual motors verified.

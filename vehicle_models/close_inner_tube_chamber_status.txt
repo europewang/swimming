@@ -1,0 +1,5 @@
+3mm curved chamber back wall valid closed volume=5127.079
+half cylinder back wall valid closed volume=2563.540
+continuous enclosed chamber body valid closed volume=147427.599
+isolated 4.3mm rod channels valid closed volume=146294.882
+COMMITTED 416abedb-e3a6-4bef-8b32-4f4c9031ee99 valid closed solid; wall3mm; sleeves ID4.3 OD7.3; original position retained

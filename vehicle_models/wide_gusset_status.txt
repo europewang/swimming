@@ -1,0 +1,1 @@
+READY full-width supports inside original exterior; exterior samples=2349, max outward deviation=0mm; valid/solid/connected; port clear; PCB/tube interference0

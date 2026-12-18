@@ -1,0 +1,10 @@
+annular wrap lip valid closed volume=1631.995
+semicircular inner lip valid closed volume=815.997
+annular wrap lip valid closed volume=1631.995
+semicircular inner lip valid closed volume=815.997
+annular wrap lip valid closed volume=1686.394
+semicircular inner lip valid closed volume=843.197
+annular wrap lip valid closed volume=1686.394
+semicircular inner lip valid closed volume=843.197
+tube with upper and lower wrapping lips valid closed volume=141468.239
+COMMITTED 7ac8e0fd-fe1b-4be1-a32e-9d80a219f462 lips z7..10 and44..47 radial8..15; single closed solid; aperture and pins clear

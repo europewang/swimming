@@ -1,0 +1,14 @@
+5mm bottom wall ring valid closed volume=9456.194
+integrated bottom widening valid closed volume=152214.360
+retain bottom independent hole valid closed volume=152047.960
+5mm bottom wall ring valid closed volume=9456.194
+integrated bottom widening valid closed volume=152214.360
+retain bottom independent hole valid closed volume=152047.960
+upper reference valid closed volume=142745.600
+upper unchanged valid closed volume=142745.600
+5mm bottom wall ring valid closed volume=9456.194
+integrated bottom widening valid closed volume=152214.360
+retain bottom independent hole valid closed volume=152047.960
+upper reference valid closed volume=142745.600
+upper unchanged valid closed volume=142745.600
+COMMITTED b50de91b-7ed1-40a8-b908-78def91a6426 bottom Z=-238..-224 OD48 ID38 wall5; fixed deck unchanged; upstream unchanged

@@ -1,0 +1,13 @@
+base valid closed volume=36756.634
+all outer openings valid closed volume=36082.353
+main liner valid closed volume=107034.659
+liner openings valid closed volume=106399.821
+lower short liner valid closed volume=1019.378
+upper partition valid closed volume=3249.831
+M3 boss valid closed volume=434.486
+M3 boss valid closed volume=434.486
+fused tube valid closed volume=144291.206
+plate ring valid closed volume=16925.330
+curved plate blank valid closed volume=3182.677
+plate square 8.5 mm valid closed volume=2960.615
+COMMITTED band Z -219..-169; deck -224..-221; boss bottom -218; gap 3; square 8.5x8.5; IDs [<System.Guid object at 0x000002310AEA2F00>, <System.Guid object at 0x000002310CD9D4C0>]

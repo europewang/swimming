@@ -1,0 +1,6 @@
+/venue_private.h
+/SwimFactory.exe
+*.bin
+*.elf
+/factory/build/
+/wifi_private.h

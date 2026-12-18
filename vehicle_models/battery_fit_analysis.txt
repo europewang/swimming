@@ -1,0 +1,42 @@
+RUNNING read-only analysis; battery max68x56x18.5; holder allowance includes walls/clearance
+CASE 0 holder=74x62x23.5 y=34 z=8.5
+ x=64 vs shell overlap_mm3=0 sample_inside=0
+ x=64 vs motorA overlap_mm3=0 sample_inside=0
+ x=142 vs shell overlap_mm3=0 sample_inside=0
+ x=142 vs motorB overlap_mm3=0 sample_inside=0
+RESULT 0 CLEAR
+CASE 1 holder=74x62x23.5 y=30 z=8.5
+ x=64 vs shell overlap_mm3=0 sample_inside=0
+ x=64 vs motorA overlap_mm3=0 sample_inside=0
+ x=142 vs shell overlap_mm3=0 sample_inside=0
+ x=142 vs motorB overlap_mm3=0 sample_inside=0
+RESULT 1 CLEAR
+CASE 2 holder=62x74x23.5 y=22 z=8.5
+ x=76 vs shell overlap_mm3=0 sample_inside=0
+ x=76 vs motorA overlap_mm3=0 sample_inside=0
+ x=142 vs shell overlap_mm3=0 sample_inside=0
+ x=142 vs motorB overlap_mm3=0 sample_inside=0
+RESULT 2 CLEAR
+CASE 3 holder=62x74x23.5 y=18 z=8.5
+ x=76 vs shell overlap_mm3=0 sample_inside=0
+ x=76 vs motorA overlap_mm3=0 sample_inside=0
+ x=142 vs shell overlap_mm3=0 sample_inside=0
+ x=142 vs motorB overlap_mm3=0 sample_inside=0
+RESULT 3 CLEAR
+CASE 4 holder=74x24.5x61 y=66 z=6
+ x=64 vs shell overlap_mm3=6.342606917445228 sample_inside=1
+ x=64 vs pcb overlap_mm3=0 sample_inside=0
+ x=64 vs motorA overlap_mm3=0 sample_inside=0
+ x=142 vs shell overlap_mm3=6.342606917445282 sample_inside=1
+ x=142 vs pcb overlap_mm3=0 sample_inside=0
+ x=142 vs motorB overlap_mm3=0 sample_inside=0
+RESULT 4 COLLISION
+CASE 5 holder=74x24.5x61 y=62 z=6
+ x=64 vs shell overlap_mm3=0 sample_inside=0
+ x=64 vs pcb overlap_mm3=0 sample_inside=0
+ x=64 vs motorA overlap_mm3=0 sample_inside=0
+ x=142 vs shell overlap_mm3=0 sample_inside=0
+ x=142 vs pcb overlap_mm3=0 sample_inside=0
+ x=142 vs motorB overlap_mm3=0 sample_inside=0
+RESULT 5 CLEAR
+DONE model unchanged; insertion path and flexible clip travel not yet validated

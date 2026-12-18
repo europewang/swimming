@@ -1,0 +1,1 @@
+READY thickness3mm normal; angle=33.02386755579665; conformal extended lower edge; contact samples=162, misses=0; PCB holes4; roof joined; port clear; interference0; base unchanged

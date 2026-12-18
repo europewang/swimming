@@ -1,0 +1,1 @@
+READY: shell and tube have aligned13.6x6.4mm R0.35 ports centeredX140/Z27; original tall openings locally filled, tube cylindrical skin restored. Both valid closed solids; insertion-axis grid clear; tube upper/lower bands solid. USB-A generic bare-metal face allowance only; actual connector, retention/seal not validated.

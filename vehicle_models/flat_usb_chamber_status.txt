@@ -1,0 +1,7 @@
+remove intermediate USB disk valid closed volume=138042.202
+flat chamber back wall valid closed volume=3527.991
+USB-A opening in back wall valid closed volume=3267.186
+chordal chamber cover valid closed volume=1712.880
+chordal chamber cover valid closed volume=1712.880
+flat back half chamber integral tube valid closed volume=143952.198
+COMMITTED 2aacfa45-3a5b-45be-9fa4-f1084a3f9b2b flat wall yCY-6..CY-3; USB13.6x6.4; center cylinders and intermediate disk removed; lower deck retained

@@ -1,0 +1,3 @@
+fill missing rear half of both cheeks valid closed volume=144063.365
+coplanar cheeks and full bolt apertures valid closed volume=143953.530
+COMMITTED 7862d81f-4d58-4a09-af87-d7bc810d1913 both cheek planes verified full Z10..44; bolt bores full; USB unchanged

@@ -1,0 +1,17 @@
+RUNNING two packs stacked along thickness: 68x56x38 total incl1mm separator. PCB unchanged above deck.
+CLEAR angle=10 centerY=74 centerZ=35.8739324600135 sampled_clearance=1.8445215538787245
+CLEAR angle=10 centerY=76 centerZ=35.8739324600135 sampled_clearance=2.934498255069554
+CLEAR angle=10 centerY=78 centerZ=35.8739324600135 sampled_clearance=1.9335310575465243
+CLEAR angle=15 centerY=74 centerZ=36.9634849930418 sampled_clearance=1.626920201816363
+CLEAR angle=15 centerY=76 centerZ=36.9634849930418 sampled_clearance=2.716896903007192
+CLEAR angle=15 centerY=78 centerZ=36.9634849930418 sampled_clearance=2.6957501260167587
+CLEAR angle=20 centerY=74 centerZ=37.80977610519314 sampled_clearance=1.8606611849009445
+CLEAR angle=20 centerY=76 centerZ=37.80977610519314 sampled_clearance=2.6847205934563805
+CLEAR angle=20 centerY=78 centerZ=37.80977610519314 sampled_clearance=0.6897146956012457
+CLEAR angle=25 centerY=74 centerZ=38.406365010099485 sampled_clearance=2.5439655931145384
+CLEAR angle=25 centerY=76 centerZ=38.406365010099485 sampled_clearance=0.8517199174411038
+angle=25 centerY=78 collision_mm3=78.75250932577069
+CLEAR angle=30 centerY=74 centerZ=38.748711305964285 sampled_clearance=1.2001081890408718
+angle=30 centerY=76 collision_mm3=24.463088085112403
+angle=30 centerY=78 collision_mm3=569.0729856852374
+READY best_angle=10 centerY=76 centerZ=35.8739324600135 sampled_clearance=2.934498255069554; packs span X106..174 between bracket footprints X83.5..196.5; latch and service path not yet checked

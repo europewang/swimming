@@ -1,0 +1,11 @@
+{
+  "ssh_user": "",
+  "ssh_password": "",
+  "admin_user": "admin",
+  "admin_password": "",
+  "ssh_host": "43.133.229.47",
+  "ssh_port": 2222,
+  "admin_port": 8086,
+  "environment": "production",
+  "venue_id": ""
+}

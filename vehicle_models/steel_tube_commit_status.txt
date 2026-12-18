@@ -1,0 +1,2 @@
+merged tube passed 9 occupancy checks; volume=132240.865
+COMMITTED tube=bb43d1d8-18c0-4cbe-b60f-dd09687acd07 pad=5eb10e35-748e-4fff-811b-61a6989b4cb4 old hidden 8467ec03-582a-4b62-a0f2-8ffb04c712f3,99a66fe6-a4b0-407d-8f7f-288791f55ecb

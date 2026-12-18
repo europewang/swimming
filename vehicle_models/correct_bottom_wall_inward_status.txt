@@ -1,0 +1,8 @@
+outside removal tool valid closed volume=23561.945
+restore OD40 valid closed volume=144440.176
+inward reinforcement valid closed volume=6828.252
+inward solid union valid closed volume=150438.420
+reopen bottom hole valid closed volume=150288.412
+upper before valid closed volume=142745.600
+upper after valid closed volume=142745.600
+COMMITTED 20d37fca-c245-4fa4-94a8-48210f9ce91b OD40 ID30 wall5; deck and upper unchanged; valid closed solid

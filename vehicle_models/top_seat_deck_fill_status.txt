@@ -1,0 +1,1 @@
+READY: continuous70mm-wide solid connection from top seat to actual PCB-deck underside/inner roof. Exterior sampled margin=0.5999972036996155mm; no PCB/battery collision; one valid closed solid. Lower continuous ledge, M3 positions and raised side ears preserved.

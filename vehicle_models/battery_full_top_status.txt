@@ -1,0 +1,1 @@
+READY: full-stack top seat70x40.4mm thickness3mm,0.7mm battery end gap; connected to front deck and rear inner shell. Existing continuous lower ledge unchanged. Valid closed solid, no battery/PCB collision; sampled roof exterior margin=1.2502674385818864mm. Removal not validated.

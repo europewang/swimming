@@ -1,0 +1,1 @@
+READY deck Z49..52; PCB bottom Z52; plate margin4mm; 4 M3 clearance holes; 4 old base holes filled; connected valid solids

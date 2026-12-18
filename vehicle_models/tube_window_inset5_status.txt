@@ -1,0 +1,2 @@
+window27.2x34 valid closed volume=139405.613
+COMMITTED a8718fc0-6a6f-4103-9f86-d9a8c70017c0 window Z10..44 width27.2 valid closed

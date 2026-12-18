@@ -1,0 +1,13 @@
+source tube=8467ec03-582a-4b62-a0f2-8ffb04c712f3 pad=99a66fe6-a4b0-407d-8f7f-288791f55ecb
+bare 1 mm tube valid closed volume=36756.634
+tube with original upper and relocated lower holes valid closed volume=36082.353
+upper 5 mm wall liner valid closed volume=92670.700
+upper liner USB and bolt passages valid closed volume=92035.863
+short 5 mm lower liner valid closed volume=2409.438
+upper USB partition valid closed volume=3249.831
+rounded top outer cap valid closed volume=5834.461
+hollow 3 mm domed cap valid closed volume=3682.096
+M3 boss z=-175 valid closed volume=434.486
+M3 boss z=-141 valid closed volume=434.486
+camera/wheel plate raised 50 mm and widened to M3 valid closed volume=2150.925
+READY 9 solids: D:\myflie\ALL_CODE\swimming\钢管_双隔板_加厚_底部上移50_候选_20261103.3dm

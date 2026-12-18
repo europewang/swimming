@@ -1,0 +1,1 @@
+READY valid/solid/connected=True faces=351

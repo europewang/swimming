@@ -1,0 +1,2 @@
+FAILED System.Exception: Reference difference failed
+   at __RhinoCodeScript__.<>c__DisplayClass0_0.<__RunScript__>b__0() in file:///C:/Users/admin/AppData/Local/Temp/rhino_mcp_19af8d81fc864800a929243ca151a710.cs:line 19

@@ -1,0 +1,1 @@
+READY valid/solid/connected=True; both feet 10 x 10 mm; continuous into shelf; nut/cable clear

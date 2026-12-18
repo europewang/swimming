@@ -1,0 +1,1 @@
+READY: root width90mm tapered to78mm inward; root underside extended2.2mm toward battery, maintaining minimum local end gap0.7mm. One closed valid solid, no battery/PCB interference; sampled exterior margin=0.5999972036996155mm; effective added-material samples=10. Existing hooks, nuts, raised ears preserved. Structural strength and extraction not validated.

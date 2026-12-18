@@ -1,0 +1,1 @@
+READY valid/solid=True faces=372

@@ -1,0 +1,4 @@
+#pragma once
+// Copy as venue_private.h on the provisioning computer only.
+#define BOARD_CODE "SWIM-0001"
+#define BOARD_TOKEN "replace-with-the-output-of-fleet-issue"

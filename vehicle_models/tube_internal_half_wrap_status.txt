@@ -1,0 +1,4 @@
+2mm inside liner with overlap valid closed volume=6952.533
+front half liner valid closed volume=3476.267
+integral half wrapped tube valid closed volume=139902.242
+COMMITTED 65fbdfaf-8682-4e39-a180-c773676237f7 added volume=496.62872061075177 bounds unchanged; pin channels clear; valid closed

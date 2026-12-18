@@ -1,0 +1,1 @@
+READY two triangular gussets, thickness3mm; valid/solid/connected; PCB/tube interference0; cable port clear

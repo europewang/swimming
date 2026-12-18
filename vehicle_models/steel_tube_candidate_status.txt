@@ -1,0 +1,26 @@
+source tube=8467ec03-582a-4b62-a0f2-8ffb04c712f3 pad=99a66fe6-a4b0-407d-8f7f-288791f55ecb
+basic 1 mm tube: 4 faces
+lower 5 mm liner: 4 faces
+upper 5 mm liner: 4 faces
+tube liners and lower deck: 12 faces
+inner M3 boss z=-175.0: 14 faces
+inner M3 boss z=-141.0: 16 faces
+upper isolation deck: 1 outward shell + 1 inward cavities
+all tube openings: 3 faces
+old lower holes filled; rear plate holes +50 mm; USB and pin holes clear
+outer top dome: 3 faces
+hollow rounded top: 4 faces
+dome-tube union result 0: solid=True valid=True orientation=Outward volume=347.7393805852653 bounds=133.2,-26.700000000000003,-11.000000000000002..146.8,-20.299999999999994,-6.999999999999998
+dome-tube union result 1: solid=True valid=True orientation=Outward volume=3682.096195898665 bounds=119.99999999999999,-43.500000000000014,60.99999999999999..160,-3.4999999999999822,69
+FAILED
+Traceback (most recent call last):
+  File "D:\myflie\ALL_CODE\swimming\build_steel_tube_candidate_20261103.py", line 203, in <module>
+    main()
+  File "D:\myflie\ALL_CODE\swimming\build_steel_tube_candidate_20261103.py", line 172, in main
+    tube = join([tube, dome], "dome-tube union")
+  File "D:\myflie\ALL_CODE\swimming\build_steel_tube_candidate_20261103.py", line 58, in join
+    return one(result, label)
+  File "D:\myflie\ALL_CODE\swimming\build_steel_tube_candidate_20261103.py", line 40, in one
+    raise ValueError("{} produced {} pieces".format(label, len(pieces)))
+ValueError: dome-tube union produced 2 pieces
+

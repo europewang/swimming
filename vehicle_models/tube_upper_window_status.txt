@@ -1,0 +1,2 @@
+restored tube 27.2 x 59 upper window valid closed volume=135479.709
+COMMITTED 5f44190a-57ac-4a22-9bf7-433742c2ec55 translation (3.126388037344441e-13, 130.52427967076397, 0) window width27.2 z-5..54 R1

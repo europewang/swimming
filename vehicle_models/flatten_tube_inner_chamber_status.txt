@@ -1,0 +1,3 @@
+planar chamber cavity valid closed volume=143729.553
+planar chamber cavity valid closed volume=143729.553
+COMMITTED cd5b79e0-b98f-43c3-8766-d7ca1afb2eac removed volume 222.64469739969354; 100 cavity probes clear; valid closed; USB unchanged

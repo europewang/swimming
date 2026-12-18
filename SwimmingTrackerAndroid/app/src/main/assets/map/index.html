@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; img-src https://tile.openstreetmap.org data:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f7;font:15px sans-serif;color:#15161a}
+main{display:flex;height:100vh;flex-direction:column}
+header{padding:16px 18px 10px}h1{font-size:26px;margin:0 0 12px}input{background:#fff;border:none;padding:13px;border-radius:15px;width:100%;outline:none;font-size:15px}
+#map{flex:1;background:#e4ecee;border-radius:22px;margin:0 10px;min-height:150px}
+footer{background:white;border-radius:19px;margin:12px;padding:19px}b{font-size:19px}
+small{display:block;margin:7px 0 12px;color:#646977;font-size:13px}
+button{border:none;border-radius:30px;padding:10px 16px;font-weight:bold;color:#fff;background:#18191c}
+.pin{background:#191a1d;border:2px solid white;box-shadow:0 3px 9px #0004;color:white;text-align:center;font-weight:bold;border-radius:25px;line-height:32px;font-size:14px}
+.active{background:#007aff}.tag{font-size:12px;font-weight:normal;color:#6d7079;float:right;padding-top:9px}
+#notice{font-size:12px;color:#616874;margin-top:7px}#next{background:#eeeef1;color:#141416;margin-left:8px}
+</style>
+<main><header><h1>附近设备<span class="tag">上海 · 示例点位</span></h1>
+<input id="q" placeholder="搜索场馆或区域" type="search"><div id="notice"></div></header>
+<div id="map"></div><footer><b id="title"></b><small id="detail"></small>
+<button id="all">查看全部</button><button id="next">下一处 ›</button></footer></main>
+<script src="leaflet.js"></script><script>
+const sites=[['徐汇 · 滨江泳馆',31.184,121.461,3],['黄浦 · 城市泳馆',31.207,121.488,2],['浦东 · 江畔泳馆',31.193,121.518,4]]
+const el=id=>document.getElementById(id)
+const map=L.map('map',{zoomControl:false,attributionControl:false})
+L.control.attribution({prefix:false}).addTo(map)
+let loaded=false
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'})
+.on('tileload',()=>{loaded=true;el('notice').textContent=''})
+.on('tileerror',()=>{if(!loaded)el('notice').textContent='底图暂不可用，可继续切换示例场馆'}).addTo(map)
+let current=0
+const markers=sites.map(([name,lat,lng,n],i)=>L.marker([lat,lng],{title:name,icon:L.divIcon({className:'pin',iconSize:[66,36],html:n+' 台'})}).addTo(map).on('click',()=>choose(i,true)))
+function choose(i,move){
+ if(i<0){el('title').textContent='没有匹配的场馆';el('detail').textContent='试试徐汇、黄浦或浦东';return}
+ current=i
+ const [name,lat,lng,n]=sites[i]
+ el('title').textContent=name
+ el('detail').textContent='分水线跟拍小车 · '+n+' 台  /  非实时数据'
+ markers.forEach((m,j)=>m.getElement().classList.toggle('active',j===i))
+ if(move)map.flyTo([lat,lng],15,{duration:.55})
+}
+function reset(){el('q').value='';map.fitBounds(markers.map(m=>m.getLatLng()),{padding:[48,44]});choose(0,false)}
+el('q').oninput=e=>e.target.value?choose(sites.findIndex(s=>s[0].includes(e.target.value.trim())),true):reset()
+el('all').onclick=reset
+el('next').onclick=()=>{el('q').value='';choose((current+1)%sites.length,true)}
+reset()
+</script></html>

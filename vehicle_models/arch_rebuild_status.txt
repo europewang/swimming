@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\myflie\ALL_CODE\swimming\rebuild_lower_motor_arches.py", line 42, in <module>
+    if not result or len(result)!=1:raise Exception('Sequential union failed count='+str(len(result) if result else -1))
+Exception: Sequential union failed count=2

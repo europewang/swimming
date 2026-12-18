@@ -1,0 +1,6 @@
+Backup saved; preparing geometry
+Base is closed and 5mm thick. Morphing wheel-side collars only.
+Shell remains valid closed solid
+Shell vertices strictly inside thickened base: 0
+Geometry committed. Saving result.
+SUCCESS saved=D:/myflie/ALL_CODE/swimming/小车_底板5mm向下加厚_电机支架下移3mm_20261101.3dm base -3..2; brackets -5..42.5; shell valid solid

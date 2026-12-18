@@ -1,0 +1,9 @@
+retain upper assembly valid closed volume=113925.927
+lower3mm and fixed partition valid closed volume=34498.457
+enlarged lower aperture valid closed volume=30255.642
+new lower integrated body valid closed volume=144728.887
+upper lower M3 seats valid closed volume=144440.176
+new enlarged plate ring valid closed volume=23018.449
+enlarged plate blank valid closed volume=6668.790
+plate square8.5 and M3 holes valid closed volume=6446.729
+COMMITTED IDs [<System.Guid object at 0x000002310AEA2340>, <System.Guid object at 0x000002310AEA2FC0>, <System.Guid object at 0x000002310AEA2C40>] deck -224..-221 unchanged; block shifted7; aperture29x42; screws z-215,-159; plate68x34; path17 positions clear with cover removed

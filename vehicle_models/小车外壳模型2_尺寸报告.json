@@ -1,0 +1,25 @@
+{
+  "source": "D:\\myflie\\ALL_CODE\\swimming\\小车外壳模型2_rhino.3dm",
+  "output_3dm": "D:\\myflie\\ALL_CODE\\swimming\\小车外壳模型2_标注版.3dm",
+  "output_image": "D:\\myflie\\ALL_CODE\\swimming\\小车外壳模型2_尺寸标注.png",
+  "units": "mm",
+  "overall_size": {
+    "X": 280.0,
+    "Y": 98.00000000000036,
+    "Z": 0.0
+  },
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      280.0,
+      98.00000000000036,
+      0.0
+    ]
+  },
+  "curve_objects": 37,
+  "note": "Imported document contains planar wireframe curves, not a solid body."
+}
